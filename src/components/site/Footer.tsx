@@ -29,12 +29,16 @@ export function Footer() {
       <div className="border-t border-gold/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-on-emerald-muted">
-            &copy; {new Date().getFullYear()} KJ Virtual CFO. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} KJ Virtual CFO. All rights reserved.
           </p>
-          <Link to="/privacy" className="text-xs text-on-emerald-muted hover:text-gold">
-            Privacy Policy
-          </Link>
+          <div className="flex gap-6">
+            <Link to="/privacy" className="text-xs text-on-emerald-muted hover:text-gold">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="text-xs text-on-emerald-muted hover:text-gold">
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

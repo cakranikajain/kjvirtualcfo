@@ -1,7 +1,5 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-
-import { Section } from "@/components/site/Section";
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage, type LegalSection } from "@/components/site/LegalPage";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -42,20 +40,13 @@ const summary = [
   },
 ];
 
-type PolicySection = {
-  id: string;
-  title: string;
-  paras: string[];
-  bullets?: string[];
-};
-
-const policySections: PolicySection[] = [
+const policySections: LegalSection[] = [
   {
     id: "who-we-are",
     title: "Who we are",
     paras: [
       "KJ Virtual CFO is the consulting practice of CA Kranika Jain. This policy explains what personal information we collect when you visit this website or contact us, what we do with it, who we share it with, and the choices you have.",
-      "Where we act on information you send us, we are the party responsible for it. If you have a question about this policy or about how your information is handled, the fastest route is our contact page.",
+      "Where we act on information you send us, we are the party responsible for it. If you have a question about this policy or about how your information is handled, email info@kjvirtualcfo.com.",
     ],
   },
   {
@@ -83,6 +74,24 @@ const policySections: PolicySection[] = [
       "To raise invoices, collect payment and maintain accounting and tax records.",
       "To keep the website secure, understand which pages are useful, and improve what we publish.",
       "To meet a legal or professional obligation, including record-keeping required of a practising Chartered Accountant.",
+    ],
+  },
+  {
+    id: "google-user-data",
+    title: "Google user data in the KJ Virtual CFO app",
+    paras: [
+      "The KJ Virtual CFO app is our client platform. You can optionally connect a Google account to it. This section says what the app accesses through Google when you do.",
+      "KJ Virtual CFO's use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.",
+    ],
+    bullets: [
+      "Account email and basic identifier (openid, email): to show which Google account is connected.",
+      "Google Drive (drive.file): to create folders and to store, open and manage the files the app itself creates or that you choose to use with it. The app cannot see the rest of your Drive.",
+      "Google Calendar (calendar.events): to create, read, update and delete the calendar events for meetings scheduled through the app.",
+      "Google Calendar availability (calendar.freebusy): to check when people are busy while you schedule a meeting.",
+      "Storage and security: access and refresh tokens are stored encrypted and are used only to provide the features above.",
+      "Sharing: we do not sell Google user data, use it for advertising, or use it to develop or train generalised AI or machine learning models. It is shared only with the providers that host the app, or where the law requires.",
+      "Human access: our people do not read your Google data unless you ask us to, it is needed for security, or the law requires it.",
+      "Removal: you can disconnect Google inside the app, or remove its access at myaccount.google.com/permissions. To have stored tokens and related data deleted, email info@kjvirtualcfo.com. Files already saved in your Drive stay in your Drive.",
     ],
   },
   {
@@ -138,7 +147,7 @@ const policySections: PolicySection[] = [
     id: "how-to-exercise",
     title: "How to make a request",
     paras: [
-      "Send us a message through the contact page and tell us which of the rights above you are asking us to act on, along with the name and email or phone number you used with us. We may ask you to confirm you are the person the information belongs to before we act.",
+      "Email info@kjvirtualcfo.com and tell us which of the rights above you are asking us to act on, along with the name and email or phone number you used with us. We may ask you to confirm you are the person the information belongs to before we act.",
       "We aim to acknowledge requests promptly and to resolve them within thirty days. If a request is complex or we receive many of them, we will tell you where we stand and why there is a delay.",
     ],
   },
@@ -175,101 +184,11 @@ const policySections: PolicySection[] = [
 
 function PrivacyPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-emerald-deep px-5 py-20 md:py-28">
-        <div className="pointer-events-none absolute inset-0 hairline-grid opacity-70" />
-        <div className="relative mx-auto max-w-6xl">
-          <p className="eyebrow text-gold">KJ Virtual CFO</p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.05] text-on-emerald md:text-6xl">
-            Privacy Policy
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-on-emerald-muted">
-            Written in plain language so you can see exactly what happens to the details you hand
-            us. Last updated 15 October 2026.
-          </p>
-
-          <div className="mt-14 grid gap-px border border-gold/20 bg-gold/20 sm:grid-cols-3">
-            {summary.map((item) => (
-              <div key={item.label} className="bg-emerald-deep p-6">
-                <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-gold">
-                  {item.label}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-on-emerald-muted">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Section tone="cream">
-        <div className="grid gap-14 lg:grid-cols-[15rem_1fr]">
-          <nav aria-label="Policy sections" className="self-start lg:sticky lg:top-28">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold">
-              On this page
-            </p>
-            <ul className="mt-5 space-y-2.5 border-l border-border pl-5">
-              {policySections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="text-sm text-muted-foreground transition-colors hover:text-emerald-mid"
-                  >
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="max-w-2xl">
-            {policySections.map((section, i) => (
-              <article
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-28 border-t border-border pt-10 first:border-t-0 first:pt-0"
-              >
-                <div className="flex items-baseline gap-4">
-                  <span className="font-display text-sm font-bold text-gold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="text-xl font-extrabold text-foreground md:text-2xl">
-                    {section.title}
-                  </h2>
-                </div>
-                {section.paras.map((para) => (
-                  <p key={para} className="mt-4 leading-relaxed text-muted-foreground">
-                    {para}
-                  </p>
-                ))}
-                {section.bullets ? (
-                  <ul className="mt-5 space-y-2.5 border-l-2 border-gold/50 pl-6">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet} className="text-sm leading-relaxed text-foreground">
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </article>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="emerald" className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 hairline-grid opacity-60" />
-        <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <h2 className="max-w-xl text-3xl font-extrabold leading-tight text-on-emerald md:text-4xl">
-            Something not covered here? Ask us directly
-          </h2>
-          <Link
-            to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-gold px-8 py-4 font-display text-sm font-bold tracking-wide text-emerald-deep transition-colors hover:bg-gold-soft"
-          >
-            Contact us <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </Section>
-    </>
+    <LegalPage
+      title="Privacy Policy"
+      intro="Written in plain language so you can see exactly what happens to the details you hand us. Last updated 29 December 2026."
+      summary={summary}
+      sections={policySections}
+    />
   );
 }
