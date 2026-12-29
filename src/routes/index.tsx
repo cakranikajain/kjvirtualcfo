@@ -71,6 +71,32 @@ const testimonials = [
   },
 ];
 
+const painPoints = [
+  "Sales are up. Cash is somehow down.",
+  "You approve every payment, chase every invoice, and still can't sleep.",
+  "Your accountant tells you what happened. Nobody tells you what to do next.",
+  "You're the bottleneck in every single decision.",
+];
+
+const faqs = [
+  {
+    q: "How is this different from my accountant?",
+    a: "An accountant records what already happened. A Virtual CFO plans your cash, tracks your numbers every month and tells you what to do next.",
+  },
+  {
+    q: "Do I need a full-time hire?",
+    a: "No. Both the Virtual CFO and the Virtual CEO work on a retainer, so you get senior leadership without a full-time salary.",
+  },
+  {
+    q: "Will it work with my existing software and team?",
+    a: "Yes. We start from how your business runs today and build systems around your people and tools.",
+  },
+  {
+    q: "What's the first step?",
+    a: "A free consultation. We look at where your cash is stuck and tell you honestly whether and how we can help.",
+  },
+];
+
 function Home() {
   return (
     <>
@@ -82,27 +108,27 @@ function Home() {
           <div>
             <p className="eyebrow text-gold">Chartered Accountant &amp; Business Consulting</p>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.03] text-on-emerald md:text-6xl lg:text-[4.25rem]">
-              Increase profit.
+              Your business is &ldquo;profitable.&rdquo;
               <br />
-              Lead with
-              <span className="text-gold"> a CFO and CEO.</span>
+              <span className="text-gold">So why is your bank account empty?</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-on-emerald-muted md:text-lg">
-              Helping SMEs, startups and growing businesses improve cash flow, financial
-              control and day-to-day execution, and scale profitably — with leadership on a retainer.
+              500+ businesses consulted. A Chartered Accountant-led Virtual CFO and Virtual CEO
+              fixes your cash flow, your control and your execution, so you stop firefighting and
+              start scaling. You&rsquo;re next.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-sm bg-gold px-7 py-3.5 font-display text-sm font-bold tracking-wide text-emerald-deep transition-colors hover:bg-gold-soft"
               >
-                Book Free Consultation <ArrowRight className="size-4" />
+                Book My Free Cash Check <ArrowRight className="size-4" />
               </Link>
               <Link
                 to="/services"
                 className="inline-flex items-center gap-2 rounded-sm border border-gold/40 px-7 py-3.5 font-display text-sm font-bold tracking-wide text-on-emerald transition-colors hover:border-gold hover:text-gold"
               >
-                Our Services
+                Show Me How It Works
               </Link>
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-gold/20 pt-8">
@@ -144,6 +170,26 @@ function Home() {
         </div>
       </section>
 
+      {/* Pain */}
+      <Section tone="creamDeep">
+        <SectionHead
+          eyebrow="Sound Familiar?"
+          title="If any of these sound like your Monday, keep reading."
+        />
+        <ul className="mt-14 grid gap-6 md:grid-cols-2">
+          {painPoints.map((line, i) => (
+            <Reveal
+              as="li"
+              key={line}
+              delay={i * 70}
+              className="border-l-2 border-gold bg-card p-6 text-lg font-semibold leading-snug text-foreground"
+            >
+              {line}
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
       {/* Why us */}
       <Section tone="cream">
         <SectionHead
@@ -167,7 +213,7 @@ function Home() {
           <div>
             <SectionHead
               eyebrow="Virtual CFO"
-              title="Financial leadership without the full-time cost"
+              title="Your accountant records history. A CFO rewrites your next quarter."
               intro="Cash flow, budgets and reporting owned by a Chartered Accountant, so growth stops consuming the cash it creates."
               tone="light"
             />
@@ -198,7 +244,7 @@ function Home() {
       <Section tone="cream">
         <SectionHead
           eyebrow="Our Core Expertise"
-          title="Two retainers that make a business scalable"
+          title="Two retainers. One business that finally runs without you."
           intro="Financial leadership and operational leadership, tailored to scale your business profitably."
         />
         <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
@@ -215,7 +261,8 @@ function Home() {
                   {service.short}
                 </p>
                 <span className="mt-6 inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-emerald-mid">
-                  Learn more <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  Learn more{" "}
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             </Reveal>
@@ -227,7 +274,7 @@ function Home() {
       <Section tone="creamDeep">
         <SectionHead
           eyebrow="How We Work"
-          title="A structured approach to business transformation"
+          title="From cash chaos to a business that runs on a system, in 4 moves."
         />
         <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
           <div className="absolute left-0 right-0 top-6 hidden h-px bg-gold/50 md:block" />
@@ -247,8 +294,8 @@ function Home() {
       <Section tone="cream">
         <SectionHead
           eyebrow="Success Stories"
-          title="Businesses that scaled on better systems"
-          intro="Hear from owners who replaced financial guesswork with structure."
+          title="They were drowning in cash problems. Here's what happened next."
+          intro="Owners who replaced financial guesswork with structure."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
@@ -267,13 +314,29 @@ function Home() {
         </div>
       </Section>
 
+      {/* FAQ */}
+      <Section tone="creamDeep">
+        <SectionHead
+          eyebrow="FAQ"
+          title="Questions every owner asks before they stop the cash-flow chaos."
+        />
+        <dl className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
+          {faqs.map((f) => (
+            <div key={f.q} className="bg-card p-8">
+              <dt className="text-lg font-bold text-foreground">{f.q}</dt>
+              <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
       {/* CTA */}
       <Section tone="emerald" className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 hairline-grid opacity-60" />
         <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-xl">
             <h2 className="text-3xl font-extrabold leading-tight text-on-emerald md:text-4xl">
-              Take the first step towards business transformation
+              Another month of guessing, or one call that changes how you see your money?
             </h2>
             <p className="mt-4 text-on-emerald-muted">
               Book a free consultation and get an honest read on where your cash is stuck.
@@ -283,7 +346,7 @@ function Home() {
             to="/contact"
             className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-gold px-8 py-4 font-display text-sm font-bold tracking-wide text-emerald-deep transition-colors hover:bg-gold-soft"
           >
-            Book Free Consultation <ArrowRight className="size-4" />
+            Book My Free Cash Check <ArrowRight className="size-4" />
           </Link>
         </div>
       </Section>

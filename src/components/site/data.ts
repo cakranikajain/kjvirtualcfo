@@ -13,7 +13,7 @@ export const services: Service[] = [
   {
     slug: "virtual-cfo",
     title: "Virtual CFO",
-    short: "Strategic financial leadership without the full-time cost.",
+    short: "A Chartered Accountant in your corner. Without the full-time salary.",
     long: "Board-level financial leadership on a retainer. Cash flow, budgets, reporting and funding readiness, owned by a Chartered Accountant who knows your numbers.",
     points: [
       "Cash flow planning and management",
@@ -26,7 +26,7 @@ export const services: Service[] = [
   {
     slug: "virtual-ceo",
     title: "Virtual CEO",
-    short: "Operational leadership that runs the business without you in every decision.",
+    short: "Run the business without being in every room.",
     long: "An experienced operator on a retainer who turns strategy into execution. Priorities, accountability and systems are set so the business runs on process, not on the owner's memory.",
     points: [
       "Strategy, goals and quarterly priorities",

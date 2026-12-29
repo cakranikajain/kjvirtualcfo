@@ -19,10 +19,10 @@ export const Route = createFileRoute("/privacy")({
           "What we collect when you enquire about our Virtual CFO and Virtual CEO services — how we use it, how long we keep it, and how to ask us to remove it.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://kjvirtualcfo.lovable.app/privacy" },
+      { property: "og:url", content: "https://kjvirtualcfo.com/privacy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://kjvirtualcfo.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: "https://kjvirtualcfo.com/privacy" }],
   }),
   component: PrivacyPage,
 });
@@ -61,9 +61,7 @@ const policySections: PolicySection[] = [
   {
     id: "what-we-collect",
     title: "Information we collect",
-    paras: [
-      "We only ask for what a conversation about your business actually needs.",
-    ],
+    paras: ["We only ask for what a conversation about your business actually needs."],
     bullets: [
       "Enquiry details — the name, phone number, email address, business type and message you submit on our consultation form.",
       "Engagement details — the service you sign up for, your contact details, and the billing information needed to raise an invoice.",
@@ -127,9 +125,7 @@ const policySections: PolicySection[] = [
   {
     id: "your-rights",
     title: "Your rights",
-    paras: [
-      "You can ask us, at any time and without charge, to:",
-    ],
+    paras: ["You can ask us, at any time and without charge, to:"],
     bullets: [
       "Tell you what personal information we hold about you and give you a copy of it.",
       "Correct, complete or update information that is wrong or out of date.",
@@ -176,7 +172,6 @@ const policySections: PolicySection[] = [
     ],
   },
 ];
-
 
 function PrivacyPage() {
   return (
@@ -228,7 +223,11 @@ function PrivacyPage() {
 
           <div className="max-w-2xl">
             {policySections.map((section, i) => (
-              <article key={section.id} id={section.id} className="scroll-mt-28 border-t border-border pt-10 first:border-t-0 first:pt-0">
+              <article
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-28 border-t border-border pt-10 first:border-t-0 first:pt-0"
+              >
                 <div className="flex items-baseline gap-4">
                   <span className="font-display text-sm font-bold text-gold">
                     {String(i + 1).padStart(2, "0")}
